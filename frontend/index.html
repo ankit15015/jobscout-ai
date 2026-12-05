@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JobScout AI · Your AI job hunter</title>
+  <meta name="description" content="An AI agent that scans thousands of company career sites live and finds the jobs that fit your resume.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="top">
+    <a class="brand" href="/" aria-label="JobScout AI home">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <circle cx="14" cy="14" r="9" fill="none" stroke="url(#lg)" stroke-width="3.2"/>
+        <path d="M21 21l7 7" stroke="url(#lg)" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="14" cy="14" r="3.2" fill="url(#lg)"/>
+      </svg>
+      <span>JobScout<b>AI</b></span>
+    </a>
+    <ol class="steps" id="steps">
+      <li class="active"><span>1</span>Preferences</li>
+      <li><span>2</span>Resume</li>
+      <li><span>3</span>Your jobs</li>
+    </ol>
+  </header>
+
+  <main>
+    <!-- STEP 1: Hero + questionnaire -->
+    <section id="step-1">
+      <div class="hero">
+        <p class="eyebrow"><span class="live-dot"></span> Live · scanning 3,200+ company career sites right now</p>
+        <h1 class="display">Stop scrolling job boards.<br><span class="grad">Let an AI agent hunt for you.</span></h1>
+        <p class="hero-sub">Upload your resume once. JobScout checks thousands of employers' own career pages, reads every
+          matching job against your experience, and shows only roles you can actually apply to, with salary checked and a
+          direct link to apply on the company's site.</p>
+        <div class="hero-stats">
+          <div class="stat"><b>3,200+</b><span>company career sites</span></div>
+          <div class="stat"><b>100k+</b><span>live jobs checked</span></div>
+          <div class="stat"><b>~60s</b><span>from resume to shortlist</span></div>
+          <div class="stat"><b>Direct</b><span>apply links to company sites</span></div>
+        </div>
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <span>OpenAI</span><span>Stripe</span><span>Bosch</span><span>Swiggy</span><span>Deloitte</span><span>Databricks</span>
+            <span>Freshworks</span><span>Canva</span><span>Nagarro</span><span>Paytm</span><span>Snowflake</span><span>Meesho</span>
+            <span>Accor</span><span>GitLab</span><span>Samsung</span><span>Groww</span><span>Thoughtworks</span><span>Pinterest</span>
+            <span>OpenAI</span><span>Stripe</span><span>Bosch</span><span>Swiggy</span><span>Deloitte</span><span>Databricks</span>
+            <span>Freshworks</span><span>Canva</span><span>Nagarro</span><span>Paytm</span><span>Snowflake</span><span>Meesho</span>
+            <span>Accor</span><span>GitLab</span><span>Samsung</span><span>Groww</span><span>Thoughtworks</span><span>Pinterest</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass form-card">
+        <div class="card-head">
+          <h2>Tell the agent what you want</h2>
+          <p class="muted">Takes 30 seconds. Your resume fills in the rest.</p>
+        </div>
+
+        <form id="prefs-form" novalidate>
+          <div class="grid">
+            <label>Where do you live now?
+              <input name="current_location" placeholder="e.g. Bengaluru, India" required autocomplete="address-level2">
+            </label>
+            <label>Preferred job locations <span class="hint">comma separated</span>
+              <input name="preferred_locations" placeholder="e.g. Bengaluru, Hyderabad">
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>Work mode</legend>
+            <label class="chip"><input type="checkbox" name="work_modes" value="onsite" checked> On-site</label>
+            <label class="chip"><input type="checkbox" name="work_modes" value="hybrid" checked> Hybrid</label>
+            <label class="chip"><input type="checkbox" name="work_modes" value="remote" checked> Remote</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Open to international roles?</legend>
+            <label class="chip"><input type="checkbox" id="intl" name="open_to_international"> Yes, remote or relocation abroad</label>
+            <div id="intl-regions" class="chips hidden">
+              <label class="chip"><input type="checkbox" name="international_regions" value="United States"> US</label>
+              <label class="chip"><input type="checkbox" name="international_regions" value="United Kingdom"> UK</label>
+              <label class="chip"><input type="checkbox" name="international_regions" value="Europe"> Europe</label>
+              <label class="chip"><input type="checkbox" name="international_regions" value="Canada"> Canada</label>
+              <label class="chip"><input type="checkbox" name="international_regions" value="Singapore"> Singapore</label>
+              <label class="chip"><input type="checkbox" name="international_regions" value="Middle East"> Middle East</label>
+            </div>
+          </fieldset>
+
+          <div class="grid three">
+            <label>Minimum salary
+              <input name="min_salary" type="number" min="0" step="any" placeholder="e.g. 10">
+            </label>
+            <label>Currency
+              <select name="salary_currency">
+                <option>INR</option><option>USD</option><option>GBP</option><option>EUR</option>
+                <option>CAD</option><option>SGD</option><option>AED</option>
+              </select>
+            </label>
+            <label>Unit
+              <select name="salary_unit">
+                <option value="LPA">LPA (lakh / year)</option>
+                <option value="per_year">Per year</option>
+                <option value="per_month">Per month</option>
+              </select>
+            </label>
+          </div>
+
+          <fieldset>
+            <legend>Company types you prefer</legend>
+            <label class="chip"><input type="checkbox" name="company_types" value="Product company"> Product</label>
+            <label class="chip"><input type="checkbox" name="company_types" value="AI startup"> AI startup</label>
+            <label class="chip"><input type="checkbox" name="company_types" value="SaaS"> SaaS</label>
+            <label class="chip"><input type="checkbox" name="company_types" value="Global tech / MNC"> Global tech / MNC</label>
+            <label class="chip"><input type="checkbox" name="company_types" value="Services / consulting"> Services / consulting</label>
+          </fieldset>
+
+          <div class="grid">
+            <label>Roles you have in mind <span class="hint">optional</span>
+              <input name="target_role_hint" placeholder="e.g. AI Engineer, LLM Engineer">
+            </label>
+            <label>How fresh should postings be?
+              <select name="freshness">
+                <option value="24h">Last 24 hours</option>
+                <option value="7d">Last 7 days</option>
+                <option value="30d">Last 30 days</option>
+              </select>
+            </label>
+          </div>
+
+          <label>Career goal <span class="hint">optional, one or two lines</span>
+            <textarea name="career_goal" rows="2" placeholder="e.g. Move into a strong AI engineering role at a product company"></textarea>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="primary glow">Next: upload resume <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+
+      <div class="features">
+        <div class="feature"><i>◎</i><h3>Employer pages first</h3><p>Jobs come straight from companies' own career systems, so they're real and open now. No stale reposts.</p></div>
+        <div class="feature"><i>✦</i><h3>Read like a recruiter</h3><p>AI reads each description against your resume: fit score, matching and missing skills, experience asked.</p></div>
+        <div class="feature"><i>₹</i><h3>Salary, honestly</h3><p>Pay is shown only when the employer publishes it, converted to your currency at today's rate.</p></div>
+      </div>
+    </section>
+
+    <!-- STEP 2: Resume upload -->
+    <section id="step-2" class="card glass narrow hidden">
+      <div class="card-head">
+        <h2>Upload your resume</h2>
+        <p class="muted">PDF, DOCX or TXT, up to 5 MB. Read once to build your profile, never stored.</p>
+      </div>
+
+      <label id="drop" class="drop" tabindex="0">
+        <input id="file" type="file" accept=".pdf,.docx,.txt" hidden>
+        <span class="drop-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0l-5 5m5-5l5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span id="drop-text">Drag your resume here, or <u>browse</u></span>
+        <span class="drop-sub">We never sell or share your data</span>
+      </label>
+
+      <div id="use-saved" class="saved-resume hidden">
+        <span>Or keep the resume you already analyzed <span id="saved-resume-name" class="muted"></span></span>
+        <button type="button" id="use-saved-btn" class="primary">Use saved resume →</button>
+      </div>
+
+      <p id="error" class="error hidden" role="alert"></p>
+
+      <div class="actions">
+        <button type="button" id="back-1" class="ghost">← Back</button>
+        <button type="button" id="analyze" class="primary glow" disabled>Analyze my resume</button>
+      </div>
+    </section>
+
+    <!-- Loading: resume analysis -->
+    <section id="loading" class="card glass narrow hidden center">
+      <div class="radar" aria-hidden="true"><span></span></div>
+      <h2>Reading your resume…</h2>
+      <p class="muted">Matching your skills to roles and building your search plan. About 15–40 seconds.</p>
+    </section>
+
+    <!-- STEP 3: Results -->
+    <section id="step-3" class="hidden">
+      <div id="saved-banner" class="card glass saved hidden">
+        <div>
+          <b>Using your saved profile</b>
+          <span id="saved-when" class="muted"></span>
+          <p class="muted small">Saved only in this browser on this device. Your resume file itself is not stored.</p>
+        </div>
+        <div class="saved-actions">
+          <button type="button" id="edit-prefs" class="ghost">Edit preferences</button>
+          <button type="button" id="new-resume" class="ghost">Upload new resume</button>
+          <button type="button" id="forget" class="ghost danger">Forget my data</button>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="tab-jobs" role="tab">Live jobs <span id="jobs-count" class="count"></span></button>
+        <button class="tab" data-tab="tab-plan" role="tab">Your profile &amp; plan</button>
+      </div>
+
+      <!-- Live jobs -->
+      <div id="tab-jobs">
+        <div id="jobs-loading" class="card glass scan">
+          <div class="radar big" aria-hidden="true"><span></span></div>
+          <div class="scan-text">
+            <h2 id="jobs-stage">Scanning company career pages…</h2>
+            <p class="muted">Checking thousands of employers' career pages and job sites live, then AI reviews each match
+              against your resume. Usually 30–90 seconds.</p>
+            <ol id="jobs-stages" class="stage-list"></ol>
+          </div>
+        </div>
+        <div id="jobs-error" class="card glass hidden">
+          <p class="error" id="jobs-error-text"></p>
+          <button id="jobs-retry" class="primary">Try again</button>
+        </div>
+        <div id="jobs-results" class="hidden">
+          <div class="card glass summary">
+            <div class="row-between">
+              <p id="jobs-summary" class="muted"></p>
+              <button id="jobs-refresh" type="button" class="ghost">↻ Refresh</button>
+            </div>
+            <div id="jobs-kpis" class="kpis"></div>
+            <nav class="jump" id="jobs-jump"></nav>
+          </div>
+          <div id="jobs-sections"></div>
+          <p class="muted small fineprint">Jobs marked <b>Employer page</b> come straight from the company's own careers system
+            (Greenhouse, Lever, Ashby, Workable, Recruitee, SmartRecruiters), so they're live and open right now. Job-board
+            listings should be double-checked on the company's site. Salaries are shown only when the employer publishes them;
+            conversions use today's exchange rates.</p>
+        </div>
+      </div>
+
+      <!-- Profile & plan -->
+      <div id="tab-plan" class="hidden">
+        <div class="card glass">
+          <div class="profile-head">
+            <div class="who">
+              <div class="avatar" id="r-avatar" aria-hidden="true">✦</div>
+              <div>
+                <h1 id="r-name"></h1>
+                <p id="r-headline" class="lead"></p>
+              </div>
+            </div>
+            <div class="stats">
+              <div><span id="r-years"></span><small>years exp.</small></div>
+              <div><span id="r-level"></span><small>level</small></div>
+            </div>
+          </div>
+          <h3>Core skills</h3>
+          <div id="r-skills" class="tags"></div>
+          <h3>Tools &amp; platforms</h3>
+          <div id="r-tools" class="tags"></div>
+        </div>
+
+        <div class="card glass">
+          <h2>Roles to target</h2>
+          <div id="r-roles" class="roles"></div>
+        </div>
+
+        <div class="card glass">
+          <h2>Search now</h2>
+          <p class="muted">Each link opens the platform's own search with your role, location and date filter applied.</p>
+          <div class="filter" id="link-filter"></div>
+          <div id="r-links" class="links"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card glass">
+            <h2>Strengths</h2><ul id="r-strengths" class="ticks"></ul>
+            <h2>Gaps to address</h2><ul id="r-gaps" class="gaps"></ul>
+          </div>
+          <div class="card glass">
+            <h2>Resume tips</h2><ul id="r-tips" class="tips"></ul>
+            <h2>Keywords recruiters search</h2>
+            <div id="r-keywords" class="tags"></div>
+          </div>
+        </div>
+
+        <div class="card glass">
+          <div class="row-between">
+            <h2>Your personal job-search agent prompt</h2>
+            <button id="copy-prompt" class="primary">Copy</button>
+          </div>
+          <p class="muted">Paste this into an AI assistant with web search to get verified, salary-filtered job lists.</p>
+          <pre id="r-prompt"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted">
+    <p>Resume files are processed in memory and never saved. Your profile and preferences stay in this browser until you
+      click "Forget my data".</p>
+    <p class="small">© JobScout AI</p>
+  </footer>
+  <script src="/static/app.js"></script>
+  <script src="/static/jobs.js"></script>
+</body>
+</html>

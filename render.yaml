@@ -1,0 +1,25 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# Secrets (GEMINI_API_KEY / ANTHROPIC_API_KEY, ADZUNA_*) are entered in the Render dashboard, never here.
+services:
+  - type: web
+    name: jobscout-ai
+    runtime: docker
+    plan: free            # free instances sleep after 15 min idle; the board copy is rebuilt on wake (~3 min)
+    healthCheckPath: /api/health
+    envVars:
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: GEMINI_FALLBACK_MODELS
+        value: gemini-3.5-flash-lite,gemini-3.1-flash-lite
+      - key: RATE_LIMIT_PER_HOUR
+        value: "10"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false

@@ -1,0 +1,10 @@
+# Pinned to the versions tested locally on 2026-12-05.
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34
+python-docx==1.2.0
+pydantic==2.14.4
+python-dotenv==1.2.4
+anthropic==2.14.0
+google-genai==3.6.1
+httpx==0.29.0
