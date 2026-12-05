@@ -71,6 +71,27 @@ Greenhouse only 58 MB. Changes in `sources.py` / `main.py`:
 Measured: first full refresh ~150 s at concurrency 8; **peak 170 MB** (was 340), steady 110 MB;
 3,016 of 3,018 boards loaded; Workable recovered (5 empty boards).
 
+### Local end-to-end test, frontend redesign, Phase 0 prep (2026-12-05)
+
+- **Local test passed** with a fictional resume on Gemini: analyze 12–14 s; live search 71 s
+  over 84,362 jobs, 30 AI-reviewed, 13 recommended (12 in "salary not disclosed" because the
+  10 LPA filter is strict and Indian employers rarely publish pay). Fixed on the way: the
+  profiler now gets today's date (experience was 1.3 instead of 3 years); "Brillio 2"-style
+  names; "USD ? – 100" salary text.
+- **Frontend redesigned** (`frontend/`): dark-first with light theme, hero with stats and a
+  company marquee, glass cards, score rings, stage checklist while searching, KPI tiles. Same
+  element IDs, so `app.js` / `jobs.js` logic is unchanged. Checked by headless-Edge screenshots
+  at 1280 px and at a true 390 px phone width. Loads Inter / Space Grotesk from Google Fonts.
+- **Phase 0 done except the deploy itself:** git repo with first commit (`.env` excluded,
+  `.gitattributes` forces LF), pinned `requirements.txt`, `requirements-dev.txt`, `Dockerfile`
+  (proxy headers on, non-root user), `.dockerignore`, `render.yaml`, 24 pytest tests
+  (`pytest -q tests`, no network). Not done: Docker build untested (Docker not installed on the
+  dev machine); `config.py` settings object and split `*_MODEL_PROFILE` / `*_MODEL_RANK` vars.
+- **Render free-plan caveat:** the instance sleeps after 15 min idle and loses the in-memory
+  board copy; the first search after waking sees `boards_loaded` below total for ~3 min (the UI
+  says so). The cron ping in Phase 3 keeps it awake; until then use cron-job.org to hit
+  `/api/health` every 10 min.
+
 ### Step B: search like ChatGPT does (owner's requirement)
 
 ChatGPT has no job database. It runs web searches, opens the result pages and reads them. This
